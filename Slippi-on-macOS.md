@@ -113,3 +113,16 @@ You'll need to experiment with both graphics backends to see what works for you,
 - Older Mac? Try cmd click on Slippi Dolphin icon in Finder -> get info -> low resolution mode.
 - If both OpenGL and Vulkan run bad for you, and you're on an Intel Mac: Bootcamp it.
 - If issues, ask with your macOS model and macOS version specified.
+
+### Login works, but the game doesn't say you're logged in?
+Make sure you're not playing from the mounted installer volume - which is mounted as read-only, and the login process won't be able to write your user profile to the system. 
+
+To fix:
+
+- In Finder, look in your left sidebar. If Slippi Installer is mounted, press the eject button.
+- Remove the Installer and the App.
+- Redownload the installer, run the installation process to drag the app to Applications
+- Important: Unmount/eject the installer
+- Run the app from Applications
+
+Your login should work now.

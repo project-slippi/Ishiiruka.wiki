@@ -10,7 +10,7 @@ Slippi is officially supported for the following macOS versions:
 
 - Mojave (Intel) (10.14)
 - Catalina (Intel) (10.15)
-- Big Sur (Intel) (11,0)
+- Big Sur (Intel) (11.0)
 
 Slippi has _beta_ support for the following macOS versions:
 

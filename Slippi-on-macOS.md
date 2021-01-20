@@ -60,8 +60,7 @@ it will not look like it types when you press keys, but it's typing.
 curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/project-slippi/Ishiiruka/slippi/Data/install_smashenabler.sh | sh
 ```
 
-On some Macs - notably, newer ones that contain a T2 security chip - the driver can be "forgotten" after a reboot. To fix this, you can
-run:
+On some Macs - notably, newer ones that contain a T2 security chip - the driver can be "forgotten" after a reboot. To fix this, or to just force-load it in general, you can run:
 
 ``` sh
 sudo kextutil /Library/Extensions/SmashEnabler.kext

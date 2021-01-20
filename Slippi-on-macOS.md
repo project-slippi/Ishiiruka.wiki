@@ -8,9 +8,10 @@ and then move on to the _Configuring Your Controller_ section below.
 
 Slippi is officially supported for the following macOS versions:
 
-- Mojave (Intel) (10.14)
-- Catalina (Intel) (10.15)
 - Big Sur (Intel) (11.0)
+- Catalina (Intel) (10.15)
+- Mojave (Intel) (10.14)
+- High Sierra (Intel) (10.13)
 
 Slippi has _beta_ support for the following macOS versions:
 

@@ -1,4 +1,3 @@
-# Slippi on macOS
 This document covers running Slippi on macOS. Please read it carefully, and follow it in order.
 
 ## Signing Up, Downloading, and Installing Slippi

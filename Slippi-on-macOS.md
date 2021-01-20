@@ -101,6 +101,7 @@ You'll need to experiment with both graphics backends to see what works for you,
 ### Vulkan (Experimental)
 - This backend is a port of an older mainline Dolphin MoltenVK/Metal backend.
 - On full-screening under this backend, you may see a notification - you can ignore it.
+- This backend is not supported under High Sierra, as that OS version lacks a few Metal framework pieces that were introduced in Mojave.
 
 ### OpenGL
 - If your ping and FPS counters shows up as squares, try backing out to the title screen

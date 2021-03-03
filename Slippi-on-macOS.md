@@ -95,9 +95,6 @@ These should not happen after Slippi `2.2.4`, but if you happen to run into them
 ## General Notes, Bug Fixes and Performance Tips
 You'll need to experiment with both graphics backends to see what works for you, as the performance will differ depending on macOS version and hardware.
 
-### Known Issues
-- On Apple Silicon Macs, you might see a "crash" on closing the app. This does not appear to be a big issue and seems related to it running as an emulated process under Rosetta 2, but it's being looked into nonetheless.
-
 ### Vulkan (Experimental)
 - This backend is a port of an older mainline Dolphin MoltenVK/Metal backend.
 - On full-screening under this backend, you may see a notification - you can ignore it.

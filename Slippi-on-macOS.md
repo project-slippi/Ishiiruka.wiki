@@ -79,6 +79,9 @@ USB-C hubs may limit the polling rate; for that there is unfortunately no workar
 - If you want to try to play on a Pro Controller, you can [follow this guide](https://docs.google.com/document/d/1GVQMGqq5kM5aRfcjexxTK72-xqUVrCtDtVumS39v1e8/edit).
 -  To get a B0XX to work on Mac Slippi:
     - If you do not want to manually edit the layout, use [the .ini file](https://cdn.discordapp.com/attachments/732806271157141595/739360615348568134/b0xx_edited.ini) and place it in the GCPad folder so it can be chosen as a layout. (For information on how to download .ini files to place within the GCPad folder on Mac, reference the !macuser command in the Slippi mac-support discord).
+    
+    - Note that native mode for B0XX under Big Sur requires macOS Big Sur 11.3.
+    
     - Note that Frame1 controllers are not supported by default and need to be manually configured.
 - If the adapter driver instructions don't work for you, and your adapter has a **PC Mode** switch, you can plug it in with that switched on and configure it as a **Standard Controller**. It won't be as responsive, but it is a solution for those who can't tinker with system settings.
 
@@ -98,7 +101,10 @@ You'll need to experiment with both graphics backends to see what works for you,
 ### Vulkan (Experimental)
 - This backend is a port of an older mainline Dolphin MoltenVK/Metal backend.
 - On full-screening under this backend, you may see a notification - you can ignore it.
-- This backend is not supported under High Sierra, as that OS version lacks a few Metal framework pieces that were introduced in Mojave.
+- This backend is _not_ supported under High Sierra, as that OS version lacks a few Metal framework pieces that were introduced in Mojave.
+- If you experience screen-tearing, you can try starting Slippi with the following Terminal command (this is Vulkan-specific, and whether it works on your Mac model varies):
+
+`MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0 /Applications/Slippi\ Dolphin.app/Contents/MacOS/Slippi\ Dolphin`
 
 ### OpenGL
 - If your ping and FPS counters shows up as squares, try backing out to the title screen

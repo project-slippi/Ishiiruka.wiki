@@ -85,6 +85,14 @@ USB-C hubs may limit the polling rate; for that there is unfortunately no workar
     - Note that Frame1 controllers are not supported by default and need to be manually configured.
 - If the adapter driver instructions don't work for you, and your adapter has a **PC Mode** switch, you can plug it in with that switched on and configure it as a **Standard Controller**. It won't be as responsive, but it is a solution for those who can't tinker with system settings.
 
+## Sign-In doesn't work?
+If you're experiencing difficulties signing in via the built-in browser, you can use the older method to sign in by following the steps below:
+
+- Download your user.json from https://slippi.gg/online/enable to wherever you want, e.g desktop
+- Open a terminal and run: `~/Library/Application\ Support/com.project-slippi.dolphin/com.project-slippi.dolphin/Slippi`
+- Put your `user.json` file in this folder, and _make sure_ it is named **exactly** `user.json`.
+- Start (or restart) Slippi.
+
 ## Updating Slippi for macOS
 There is currently no auto updater for Slippi on macOS yet. For now, download the [latest build](https://slippi.gg/netplay) and follow the setup steps in this document if need be. You may need to reconfigure settings.
 

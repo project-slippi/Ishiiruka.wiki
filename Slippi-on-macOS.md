@@ -1,139 +1,132 @@
-This document covers running Slippi on macOS. Please read it carefully, and follow it in order.
+Your life will be immensely easier if you spend 5-10 minutes reading this document.
 
-## Signing Up, Downloading, and Installing Slippi
-Sign up on [slippi.gg](https://slippi.gg) for an account. After that, download 
-the latest build from [slippi.gg](https://slippi.gg/netplay/). Go ahead and install it, 
-and then move on to the _Configuring Your Controller_ section below.
+- [Installation](#install-slippi-launcher)
+- [Bug Reports & Support](#-bug-reports--support)
+- [Configuring Your Controller](#configuring-your-controller)
+    - [Adapter Troubleshooting](#adapter-troubleshooting)
+    - [Alternative Controller Setups](#other-controller-setups) 
+- [Performance Tips](#general-notes-bug-fixes-and-performance-tips)
+    - [Vulkan](#vulkan-experimental)
+    - [OpenGL](#opengl)
+    - [Last Resort: BootCamp](#last-resort-bootcamp)
+- [F.A.Q](#faq)
 
-Slippi is officially supported for the following macOS versions:
+## Install Slippi Launcher
+The best way to run Slippi on macOS is to grab the [Slippi Launcher](https://slippi.gg/downloads) from [slippi.gg](https://slippi.gg/). Place it in your
+Applications folder and run the app, then sign in or register for an account.
 
-- Big Sur (Intel) (11.0)
-- Catalina (Intel) (10.15)
-- Mojave (Intel) (10.14)
-- High Sierra (Intel) (10.13)
 
-Slippi has _beta_ support for the following macOS versions:
+| macOS Version       | Processor | Support Level   | Graphics Driver |
+|---------------------|-----------|-----------------|-----------------|
+| Monterey (12.0)     | M1/Intel  | _Unsupported*_  |                 |
+| Big Sur (11.0)      | M1        | _Beta_*         | Vulkan, OpenGL  |
+| Big Sur (11.0)      | Intel     | Supported       | Vulkan, OpenGL  |
+| Catalina (10.15)    | Intel     | Supported       | Vulkan, OpenGL  |
+| Mojave (10.14)      | Intel     | Supported       | Vulkan, OpenGL  |
+| High Sierra (10.13) | Intel     | Supported       | OpenGL          |
 
-- Big Sur (M1 Apple Silicon) (11.0)
+> Slippi on M1 machines runs under the Rosetta 2 translation layer. This (surprisingly) runs fairly well - just make sure to set your graphics driver to _Vulkan (Experimental)_, and see the performance notes at the end of this document. 
+
+> Monterey is currently in Apple public beta and subject to change before release, so any use of Slippi on that OS is at your own discretion/risk. Check this table after release for any updates.
 
 ## Bug Reports & Support
 Bugs should be reported to the #mac-support channel in the Slippi Discord. When doing so, please make sure
 to note the following:
 
-- What macOS version you're on
-- What Mac hardware you're running on (model and processor)
-- _If it's an adapter issue_: the output of `ioreg | grep WUP-028 -A6`
-- Whatever is not working
+- What macOS version you're on.
+- What Mac hardware you're running on (model and processor, can be found in _Apple Menu -> About This Mac_).
+- Whatever is not working, and any accompanying logs if you have them.
 
 ## Configuring Your Controller
-Setting up a GameCube controller adapter in macOS requires disabling a system lock in Recovery Mode. The 
-necessary command to run disables that lock _and keeps the rest locked_ for security purposes.
+Gamecube controllers are by far the most common way to play Melee. To use one on macOS requires a driver installation. Visit the [GCAdapterDriver project page](https://secretkeys.io/gcadapterdriver) to download the appropriate installer for your macOS version.
 
->It's important to note that kernel extensions in macOS are deprecated, and there will eventually be a new
->method for handling controller setup. Once that exists, it's theoretically possible that the Recovery Mode
->step will not be necessary.
+- If you're on macOS High Sierra, Mojave, or Catalina, make sure you check the "overclocked" option in the driver installation process.
+- Note: Some USB-C hubs may limit the polling rate; for that there is unfortunately no workaround as it's a hardware limitation.
 
-### Step 1:
-Boot into Recovery Mode on your Mac by turning off the computer, and follow the steps below:
+> Note that the overclocked driver on macOS Big Sur currently requires disabling a system lock in Recovery Mode. Detailed instructions on how to do this [can be found here](). _This is a temporary workaround for the Big Sur GCAdapterDriver app not supporting the overclock procedure - once it's updated to do so, you should switch to that, as Apple has deprecated kernel extensions in macOS and the level of support for them will continue to diminish with each OS release._
 
-- **If you have an _Intel_ Mac**: hold `CMD` + `R`, and turn on your Mac. Hold the buttons until Recovery Mode appears.
-- **If you have an _Apple Silicon_ Mac**: hold your power button until a screen appears for entering Recovery Mode.
-
-Once in Recovery Mode:
-
-- Open a Terminal (in the Utilities dropdown at the top)
-- Run the following commands:
-    - `csrutil disable`
-    - `csrutil enable --without kext`
-
-Reboot your Mac into normal mode.
-
-### Step 2:
-Before running any command below, make sure Slippi (and any other Dolphin instance) is closed, and that your adapter is
-unplugged.
-
-To install the standard adapter driver, you can run the following command in a Terminal. It will prompt you for your password - 
-it will not look like it types when you press keys, but it's typing.
-
-``` sh
-curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/project-slippi/Ishiiruka/slippi/Data/install_smashenabler.sh | sh
-```
-
-On some Macs - notably, newer ones that contain a T2 security chip - the driver can be "forgotten" after a reboot. To fix this, or to just force-load it in general, you can run:
-
-``` sh
-sudo kextutil /Library/Extensions/SmashEnabler.kext
-```
-
-### Step 3:
-If your adapter has a _Wii Mode_ switch, make sure it's set to that. Plug in your adapter, open Slippi, and check if it's detected in the `Controllers` screen.
-
-Always make sure that Slippi and/or Dolphin is closed before plugging in your adapter.
-
-### Optional:
-For those who want to try a higher-poll-rate driver, you can use the driver [located here](https://github.com/secretkeysio/GCAdapterDriver/releases).
-Note that this driver is tested and working on Intel Macs, but Apple Silicon usage is still newer. Read the disclaimers before trying it on Apple Silicon. Some
-USB-C hubs may limit the polling rate; for that there is unfortunately no workaround as it's a hardware limitation.
+## Adapter Troubleshooting
+- If your adapter has a _Wii Mode_ switch, make sure it's set to that.
+- If you're on High Sierra, Mojave, or Catalina: always plug your adapter in **before** starting Netplay from the Launcher, or opening a Netplay Dolphin build.
+- If you're on Big Sur and running GCAdapterDriver.app, you might need to unplug and plug your adapter back in after activating the driver, and _before_ starting Netplay from the launcher or opening a Netplay Dolphin build. This is due to a bug in the DriverKit framework where Apple internal devices match first.
 
 ### Other Controller Setups
-- If you want to try to play on a Pro Controller, you can [follow this guide](https://docs.google.com/document/d/1GVQMGqq5kM5aRfcjexxTK72-xqUVrCtDtVumS39v1e8/edit).
--  To get a B0XX to work on Mac Slippi:
-    - If you do not want to manually edit the layout, use [the .ini file](https://cdn.discordapp.com/attachments/732806271157141595/739360615348568134/b0xx_edited.ini) and place it in the GCPad folder so it can be chosen as a layout. (For information on how to download .ini files to place within the GCPad folder on Mac, reference the !macuser command in the Slippi mac-support discord).
-    
+-  B0XX specific:    
     - Note that native mode for B0XX under Big Sur requires macOS Big Sur 11.3.
-    
     - Note that Frame1 controllers are not supported by default and need to be manually configured.
-- If the adapter driver instructions don't work for you, and your adapter has a **PC Mode** switch, you can plug it in with that switched on and configure it as a **Standard Controller**. It won't be as responsive, but it is a solution for those who can't tinker with system settings.
-
-## Sign-In doesn't work?
-If you're experiencing difficulties signing in via the built-in browser, you can use the older method to sign in by following the steps below:
-
-- Download your user.json from https://slippi.gg/online/enable to wherever you want, e.g desktop
-- Open a terminal and run (copy and paste): `mkdir -p ~/Library/Application\ Support/com.project-slippi.dolphin/Slippi && open ~/Library/Application\ Support/com.project-slippi.dolphin/Slippi`
-- Put your `user.json` file in this folder, and _make sure_ it is named **exactly** `user.json`.
-- Start (or restart) Slippi.
+- If you want to try to play on a Pro/PS4/Xbox Controller you can [attempt to use Steam as a translation layer](https://docs.google.com/document/d/1GVQMGqq5kM5aRfcjexxTK72-xqUVrCtDtVumS39v1e8/edit).
+    - This guide may not work on M1 Macs.
+    - _Note that the version of Dolphin that Slippi is forked from is **not** the same as modern Dolphin builds, so what works there may not work here._
+- If, for whatever reason, you can't use any of the controller methods listed above, you can use any controller adapter that has a _"PC Mode"_ switch as a _Standard Controller_ in Dolphin. This has increased latency and should be used as a last resort (e.g, you're on a mostly locked down system and can't install or change system files).
 
 ## Updating Slippi for macOS
-There is currently no auto updater for Slippi on macOS yet. For now, download the [latest build](https://slippi.gg/netplay) and follow the setup steps in this document if need be. You may need to reconfigure settings.
+If you use the Slippi Launcher, automatic updates are built in, with settings migration built-in.
 
-## Quarantine Errors?
-These should not happen after Slippi `2.2.4`, but if you happen to run into them, it usually means you're trying to run the app from outside the Applicatons folder. Thus, to fix:
-
-- Ensure you moved it to Applications
-- If the error persists, move it out of Applications, then back into Applications.
-- If it still persists, open a terminal and run the following: `sudo xattr -r -d com.apple.quarantine /Applications/Slippi\ Dolphin.app`
+If you run Netplay by itself (increasingly unsupported), you'll have to update manually each time there's a new release (this will require reconfiguring settings each time).
 
 ## General Notes, Bug Fixes and Performance Tips
-You'll need to experiment with both graphics backends to see what works for you, as the performance will differ depending on macOS version and hardware.
+Performance on macOS has historically been tricky, but has gotten better over time. macOS supports two graphics backends: OpenGL, and Vulkan (Metal). You'll need to experiment with both graphics backends to see what works for you, as the performance will differ depending on macOS version and hardware.
 
-### Vulkan (Experimental)
-- This backend is a port of an older mainline Dolphin MoltenVK/Metal backend.
-- On full-screening under this backend, you may see a notification - you can ignore it.
-- This backend is _not_ supported under High Sierra, as that OS version lacks a few Metal framework pieces that were introduced in Mojave.
-- If you experience screen-tearing, you can try starting Slippi with the following Terminal command (this is Vulkan-specific, and whether it works on your Mac model varies):
+Some common performance tips to try, regardless of graphics driver choice:
 
-`MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0 /Applications/Slippi\ Dolphin.app/Contents/MacOS/Slippi\ Dolphin`
+- Playing on an external monitor will often feel smoother than the built-in Mac displays, which are generally 60hz.
+- Play full screen and make sure the game is focused (clicked).
+- macOS Slippi defaults to `@1x` resolution, as the built-in retina display makes things already scale up aggressively. You can try to bump the value if you want, but don't be surprised if this makes your machine work harder than you'd think.
+- Consider enabling "Do Not Disturb". Notifications can tank the frame rate on some devices.
+- Some older Macs (and, oddly, the 8GB 2020 M1 MacBook Pro) can achieve higher performance by running the game in _low resolution_ mode. To do so:
+    - In Slippi Launcher, navigate to _Settings > Netplay > Open Containing Folder_.
+    - `CMD`-click (or right click/two-finger-click) on the app > Get Info > check "low resolution mode".
 
-### OpenGL
+#### Vulkan (Experimental)
+This backend is a port of an older mainline Dolphin MoltenVK/Metal backend. It offers generally increased performance on most modern macOS versions. In general, the absolute first thing you should do if you're _not on High Sierra_ is to set this as your graphics driver.
+
+To do so:
+
+- In Slippi Launcher, navigate to _Settings > Netplay > Configure Dolphin_.
+- In Dolphin, click on the _Graphics_ icon in the toolbar.
+- Change the dropdown from _OpenGL_ to _Vulkan (Experimental)_.
+    - If you have a Mac that has a dedicated graphics card built in, in addition to an integrated graphics card, you'll want to try playing with both to see what performs better.
+
+> This backend is _not_ supported under High Sierra, as that OS version lacks a few Metal framework pieces that were introduced in Mojave.
+
+If you experience screen-tearing, you can try starting Netplay Slippi with the following Terminal command (this is Vulkan-specific, and whether it works on your Mac model varies):
+
+`MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS=0 ~/Library/Application\ Support/Slippi\ Launcher/netplay/Slippi\ Dolphin.app/Contents/MacOS/Slippi\ Dolphin`
+
+#### OpenGL
+OpenGL as a framework has been deprecated by Apple for a few OS releases now, and it lacks a critical extension that's beneficial for smooth rendering. With that said, some older Macs oddly see better performance with this backend, so it's up to you to try both and see what works.
+
+The below settings changes refer specifically to Slippi Dolphin Netplay settings.
+
 - If your ping and FPS counters shows up as squares, try backing out to the title screen
-- Ensure you're running full screen and the game is clicked. Consider running @1x resolution.
-- Enable "Do Not Disturb". Notifications tank the frame rate.
 - Some people have positive experiences with going to config > last tab > enable "cpu clock override" and drag the slider to 80%. Your mileage may vary, but feel free to play around.
 - Some people have increased frame rates by enforcing Graphics>Enhancements Force 24-bit Color.
 - Try setting aspect ratio to integer.
-- Older Mac? Try cmd click on Slippi Dolphin icon in Finder -> get info -> low resolution mode.
-- If both OpenGL and Vulkan run bad for you, and you're on an Intel Mac: Bootcamp it.
-- If issues, ask with your macOS model and macOS version specified.
 
-### Login works, but the game doesn't say you're logged in?
-Make sure you're not playing from the mounted installer volume - which is mounted as read-only, and the login process won't be able to write your user profile to the system. 
+#### Last Resort: BootCamp
+Macs that are older than mid-2015 can often struggle to play well on Slippi (iMacs being the notable exception). If you've tried everything in this document and still aren't seeing performance on an acceptable level, you can consider running [BootCamp](https://support.apple.com/boot-camp) to play under Windows instead. If you go this route, you'll want to consult Windows-specific tutorials after getting BootCamp up and running.
 
-To fix:
+BootCamp is not supported for M1 models.
 
-- In Finder, look in your left sidebar. If Slippi Installer is mounted, press the eject button.
-- Remove the Installer and the App.
-- Redownload the installer, run the installation process to drag the app to Applications
-- Important: Unmount/eject the installer
-- Run the app from Applications
+### F.A.Q
+- **Mainline Dolphin supports the M1 natively, why doesn't Slippi?**  
+If Slippi migrates to more closely follow mainline Dolphin, then it's possible the same M1 support could show up here. There is currently no timeline or ETA for this, and as a general rule the Slippi devs don't give timelines to begin with.
+  
+- **Can I remap buttons on my Gamecube controller?**  
+No. You could use your controller as a a Standard controller, but you'll exchange latency and precision by doing so.
 
-Your login should work now.
+- **I keep getting immediate crashes with an error saying memory was allocated above 2GB. What do I do?**  
+This is an unfortunate bug that can't be fixed unless Slippi moves to more closely follow mainline Dolphin. You can read more on [this issue](https://github.com/project-slippi/Ishiiruka/issues/160), which contains some possible hacks to get around it. Additionally (oddly) a reinstall of Slippi will sometimes cause the issue to disappear.
+
+- **Login works, but the game doesn't say you're logged in?**  
+Make sure you're not playing from the mounted installer volume - which is mounted as read-only, and the login process won't be able to write your user profile to the system.
+
+    To fix:
+
+    - In Finder, look in your left sidebar. If Slippi Installer is mounted, press the eject button.
+    - Remove the Installer and the App.
+    - Redownload the installer, run the installation process to drag the app to Applications
+    - Important: Unmount/eject the installer
+    - Run the app from Applications
+
+    Your login should work now.

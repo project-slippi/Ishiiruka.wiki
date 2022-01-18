@@ -3,7 +3,7 @@ Your life will be immensely easier if you spend 5-10 minutes reading this docume
 - [Installation](#install-slippi-launcher)
 - [Bug Reports & Support](#-bug-reports--support)
 - [Configuring Your Controller](#configuring-your-controller)
-    - [Overclocking on Big Sur & Monterey](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur)
+    - [Overclocking on Big Sur & Monterey](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur-or-Monterey)
     - [Adapter Troubleshooting](#adapter-troubleshooting)
     - [Alternative Controller Setups](#other-controller-setups) 
 - [Performance Tips](#general-notes-bug-fixes-and-performance-tips)
@@ -40,7 +40,7 @@ Gamecube controllers are by far the most common way to play Melee. To use one on
 - If you're on macOS High Sierra, Mojave, or Catalina, *make sure* you check the "overclocked" option in the driver installation process.
 - Note: Some USB-C hubs may limit the polling rate; for that there is unfortunately no workaround as it's a hardware limitation.
 
-> Note that the overclocked driver on macOS Big Sur & Monterey currently requires disabling a system lock in Recovery Mode. Detailed instructions on how to do this [can be found here](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur). _This is a temporary workaround for the GCAdapterDriver app not supporting the overclock procedure - once it's updated to do so, you should switch to that, as Apple has deprecated kernel extensions in macOS and the level of support for them will continue to diminish with each OS release._
+> Note that the overclocked driver on macOS Big Sur & Monterey currently requires disabling a system lock in Recovery Mode. Detailed instructions on how to do this [can be found here](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur-or-Monterey). _This is a temporary workaround for the GCAdapterDriver app not supporting the overclock procedure - once it's updated to do so, you should switch to that, as Apple has deprecated kernel extensions in macOS and the level of support for them will continue to diminish with each OS release._
 
 ## Adapter Troubleshooting
 - If your adapter has a _WiiU Mode_ switch, make sure it's set to that.

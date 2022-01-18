@@ -1,8 +1,6 @@
-This guide explains a temporary workaround for "overclocking" (increasing the poll rate) of a controller adapter on macOS Big Sur 11.0.
+This guide explains a temporary workaround for "overclocking" (increasing the poll rate) of a controller adapter on macOS Big Sur 11.0 or 12.0.
 
 If you're running on High Sierra (10.13), Mojave (10.14), or Catalina (10.15), you should [run the official Installer Package](https://secretkeys.io/gcadapterdriver/) and select the "overclock" option when asked.
-
-If you're on macOS Monterey, you should _not_ do this unless you're _very_ aware of what you're doing. Kernel extensions in macOS are deprecated in newer releases, and the level of support for them will continue to diminish.
 
 The method below will be obsolete once GCAdapterDriver.app supports overclocking natively.
 

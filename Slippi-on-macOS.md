@@ -117,6 +117,9 @@ No. You could use your controller as a a Standard controller, but you'll exchang
 - **I keep getting immediate crashes with an error saying memory was allocated above 2GB. What do I do?**  
 This is an unfortunate bug that can't be fixed unless Slippi moves to more closely follow mainline Dolphin. You can read more on [this issue](https://github.com/project-slippi/Ishiiruka/issues/160). Work was merged in [late December 2021](https://github.com/project-slippi/Ishiiruka/pull/331) to try and reduce the instances of this error, but the full fix is mainline.
 
+- **ProMotion screen?**
+Some users with newer ProMotion screens have had to turn off ProMotion in System Preferences in order to find acceptable performance; this is presumably an issue due to the age of the Dolphin fork that Slippi is based on. Once Slippi migrates to follow mainline Dolphin, this should no longer be an issue.
+
 - **Login works, but the game doesn't say you're logged in?**  
 Make sure you're not playing from the mounted installer volume - which is mounted as read-only, and the login process won't be able to write your user profile to the system.
 

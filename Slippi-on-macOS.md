@@ -18,6 +18,7 @@ The best way to run Slippi on macOS is to grab the [Slippi Launcher](https://sli
 
 | macOS Version       | Processor | Support Level      | Graphics Driver |
 |---------------------|-----------|--------------------|-----------------|
+| Ventura (13.0)      | M1/Intel  | *Unsupported       | Vulkan, OpenGL  |
 | Monterey (12.0)     | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Big Sur (11.0)      | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Catalina (10.15)    | Intel     | Supported          | Vulkan, OpenGL  |

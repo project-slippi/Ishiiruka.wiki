@@ -18,14 +18,14 @@ The best way to run Slippi on macOS is to grab the [Slippi Launcher](https://sli
 
 | macOS Version       | Processor | Support Level      | Graphics Driver |
 |---------------------|-----------|--------------------|-----------------|
-| Ventura (13.0)      | M1/Intel  | *Unsupported*      | Vulkan, OpenGL  |
+| Ventura (13.0)      | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Monterey (12.0)     | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Big Sur (11.0)      | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Catalina (10.15)    | Intel     | Supported          | Vulkan, OpenGL  |
 | Mojave (10.14)      | Intel     | Supported          | Vulkan, OpenGL  |
 | High Sierra (10.13) | Intel     | Supported          | OpenGL          |
 
-> Slippi on M1 machines runs under the Rosetta 2 translation layer. This (surprisingly) runs fairly well. M1 devices under Big Sur and Monterey are marked as beta due to this; there's no known blocker bugs for playing on these devices. 
+> Slippi on M1 machines runs under the Rosetta 2 translation layer. This (surprisingly) runs fairly well. M1 devices under Big Sur, Monterey, and Ventura are marked as beta due to this; there's no known blocker bugs for playing on these devices. 
 
 ## Bug Reports & Support
 Bugs should be reported to the #mac-support channel in the Slippi Discord. When doing so, please make sure

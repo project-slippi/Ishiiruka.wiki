@@ -3,7 +3,7 @@ Your life will be immensely easier if you spend 5-10 minutes reading this docume
 - [Installation](#install-slippi-launcher)
 - [Bug Reports & Support](#-bug-reports--support)
 - [Configuring Your Controller](#configuring-your-controller)
-    - [Overclocking on Big Sur & Monterey](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur-or-Monterey)
+    - [Overclocking on Big Sur & beyond](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur,-Monterey,-Ventura,-or-Sonoma)
     - [Adapter Troubleshooting](#adapter-troubleshooting)
     - [Alternative Controller Setups](#other-controller-setups) 
 - [Performance Tips](#general-notes-bug-fixes-and-performance-tips)

@@ -18,6 +18,7 @@ The best way to run Slippi on macOS is to grab the [Slippi Launcher](https://sli
 
 | macOS Version       | Processor | Support Level      | Graphics Driver |
 |---------------------|-----------|--------------------|-----------------|
+| Sonoma (14.0)       | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Ventura (13.0)      | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Monterey (12.0)     | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
 | Big Sur (11.0)      | M1/Intel  | *_Beta_*/Supported | Vulkan, OpenGL  |
@@ -25,7 +26,7 @@ The best way to run Slippi on macOS is to grab the [Slippi Launcher](https://sli
 | Mojave (10.14)      | Intel     | Supported          | Vulkan, OpenGL  |
 | High Sierra (10.13) | Intel     | Supported          | OpenGL          |
 
-> Slippi on M1 machines runs under the Rosetta 2 translation layer. This (surprisingly) runs fairly well. M1 devices under Big Sur, Monterey, and Ventura are marked as beta due to this; there's no known blocker bugs for playing on these devices. 
+> Slippi on M1 machines runs under the Rosetta 2 translation layer. This (surprisingly) runs fairly well. M1 devices under Big Sur, Monterey, Ventura and Sonoma are marked as beta due to this; there's no known blocker bugs for playing on these devices. 
 
 ## Bug Reports & Support
 Bugs should be reported to the #mac-support channel in the Slippi Discord. When doing so, please make sure
@@ -41,12 +42,12 @@ Gamecube controllers are by far the most common way to play Melee. To use one on
 - If you're on macOS High Sierra, Mojave, or Catalina, *make sure* you check the "overclocked" option in the driver installation process.
 - Note: Some USB-C hubs may limit the polling rate; for that there is unfortunately no workaround as it's a hardware limitation.
 
-> Note that the overclocked driver on macOS Big Sur & Monterey currently requires disabling a system lock in Recovery Mode. Detailed instructions on how to do this [can be found here](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur-or-Monterey). _This is a temporary workaround for the GCAdapterDriver app not supporting the overclock procedure - once it's updated to do so, you should switch to that, as Apple has deprecated kernel extensions in macOS and the level of support for them will continue to diminish with each OS release._
+> Note that the overclocked driver on macOS Big Sur & beyond currently requires disabling a system lock in Recovery Mode. Detailed instructions on how to do this [can be found here](https://github.com/project-slippi/Ishiiruka/wiki/Overclocking-Controllers-on-macOS-Big-Sur-or-Monterey). _This is a temporary workaround for the GCAdapterDriver app not supporting the overclock procedure - once it's updated to do so, you should switch to that, as Apple has deprecated kernel extensions in macOS and the level of support for them will continue to diminish with each OS release._
 
 ## Adapter Troubleshooting
 - If your adapter has a _WiiU Mode_ switch, make sure it's set to that.
 - If you're on High Sierra, Mojave, or Catalina: always plug your adapter in **before** starting Netplay from the Launcher, or opening a Netplay Dolphin build.
-- If you're on Big Sur or Monterey and running GCAdapterDriver.app, you might need to unplug and plug your adapter back in after activating the driver, and _before_ starting Netplay from the launcher or opening a Netplay Dolphin build. This is due to a bug in the DriverKit framework where Apple internal devices match first.
+- If you're on Big Sur or later and running GCAdapterDriver.app, you might need to unplug and plug your adapter back in after activating the driver, and _before_ starting Netplay from the launcher or opening a Netplay Dolphin build. This is due to a bug in the DriverKit framework where Apple internal devices match first.
 
 ### Other Controller Setups
 -  B0XX specific:    
@@ -119,7 +120,7 @@ No. You could use your controller as a a Standard controller, but you'll exchang
 This is an unfortunate bug that can't be fixed unless Slippi moves to more closely follow mainline Dolphin. You can read more on [this issue](https://github.com/project-slippi/Ishiiruka/issues/160). Work was merged in [late December 2021](https://github.com/project-slippi/Ishiiruka/pull/331) to try and reduce the instances of this error, but the full fix is mainline.
 
 - **ProMotion screen?**
-Some users with newer ProMotion screens have had to turn off ProMotion in System Preferences in order to find acceptable performance; this is presumably an issue due to the age of the Dolphin fork that Slippi is based on. Once Slippi migrates to follow mainline Dolphin, this should no longer be an issue.
+Some users with newer ProMotion screens have had to turn off ProMotion in System Preferences in order to find acceptable performance; this is presumably an issue due to the age of the Dolphin fork that Slippi is based on. Once Slippi migrates to follow mainline Dolphin, this should no longer be an issue. Note that some Sonoma users have reported that this is no longer an issue after the upgrade.
 
 - **Login works, but the game doesn't say you're logged in?**  
 Make sure you're not playing from the mounted installer volume - which is mounted as read-only, and the login process won't be able to write your user profile to the system.

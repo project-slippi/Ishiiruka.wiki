@@ -73,7 +73,7 @@ Some common performance tips to try, regardless of graphics driver choice:
 - macOS Slippi defaults to `@1x` resolution, as the built-in retina display makes things already scale up aggressively. You can try to bump the value if you want, but don't be surprised if this makes your machine work harder than you'd think.
 - Consider enabling "Do Not Disturb". Notifications can tank the frame rate on some devices.
 - Some older Macs (and, oddly, the 8GB 2020 M1 MacBook Pro) can achieve higher performance by running the game in _low resolution_ mode. To do so:
-    - In Slippi Launcher, navigate to _Settings > Netplay > Open Containing Folder_.
+    - Open the Slippi Launcher, then click the Slippi Launcher title next to the Apple logo in the top left and click _Open App Settings Folder_. Then navigate to the netplay/playback folder in the Finder window.
     - `CMD`-click (or right click/two-finger-click) on the app > Get Info > check "low resolution mode".
 
 #### Vulkan (Experimental)
